@@ -43,7 +43,6 @@
       "maxSpan": 1000,
       "rpcs": [
         "https://ethereum-rpc.publicnode.com",
-        "https://eth.drpc.org",
         "https://eth.llamarpc.com"
       ]
     },
