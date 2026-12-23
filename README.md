@@ -58,7 +58,7 @@ project exists to avoid.
 | 2026-10-20 am | sepolia | [`0x3eC14206…1811`](https://sepolia.etherscan.io/address/0x3eC142069f86B874a05448F4EB9Af9db4F7D1811#code) | the NFT exit checks | ✅ empty |
 
 The current gemba wallet now holds the consolidated position: **5.56 GMB**, six ERC-20s at
-3,000,000,000 each (three wallets' worth), and **15 NFT positions** — six MockERC721, five Kotkata
+3,000,000,000 each (three wallets' worth), and **15 NFT positions** — six MockERC721, five test-collection NFTs
 and four ERC-1155 — all arriving through `proposeNFTBatch` in one proposal per wallet.
 
 #### The sweep has been rehearsed, not planned
@@ -74,7 +74,7 @@ FORK_RPC=<sepolia> LOG_RPC=<archive sepolia> npm run rehearse:sepolia
 ```
 
 Sepolia needs `LOG_RPC` pointed at a node that keeps full log history — the public one prunes to
-~10 000 blocks and would report the five Kotkata NFTs as absent.
+~10 000 blocks and would report the five test-collection NFTs as absent.
 
 Result: gemba **16 proposals / 50 transactions / 4.74 M gas**, sepolia **9 / 29 / 2.78 M**, zero
 reverts, zero leftovers, and one `proposeNFTBatch` taking all five NFT positions at once. The live
@@ -82,7 +82,7 @@ run is `scripts/migration-sweep.js`, the same plan with a dry-run default — it
 sends nothing unless `I_MEAN_IT=yes`.
 
 What the rehearsal actually caught was the **inventory**, not the contract: the first pass reported
-"1 NFT to move" where there were five. `Kotkata by GembaPay` answers ERC-165 for ERC-721 with
+"1 NFT to move" where there were five. One third-party test ERC-721 collection answers ERC-165 for ERC-721 with
 **false** while `ownerOf` works; the mocks mint at id 9001+ so a `0..totalSupply` walk finds
 nothing; `eth_getLogs` fails four different ways across free RPC tiers and a Hardhat fork answers
 historical ranges with an **empty list instead of an error**. Every one of those would have left
